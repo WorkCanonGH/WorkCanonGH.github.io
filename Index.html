@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yesid Cañon Lozano | Digital Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060a10;--bg-el:#0b1018;--bg-card:#0f1620;--bg-card-h:#151f2e;
+  --green:#00ff9d;--green-s:rgba(0,255,157,.06);--green-m:rgba(0,255,157,.12);
+  --cyan:#00d4ff;--cyan-s:rgba(0,212,255,.08);
+  --purple:#8b5cf6;--purple-s:rgba(139,92,246,.08);
+  --orange:#f97316;--orange-s:rgba(249,115,22,.08);
+  --pink:#ec4899;--pink-s:rgba(236,72,153,.08);
+  --white:#f1f5f9;--text:#cbd5e1;--text2:#94a3b8;--dim:#475569;
+  --border:#1a2332;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;}
+
+/* ===== BACKGROUND ===== */
+.bg-rain{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.03;font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--green);}
+.bg-col{position:absolute;top:-120%;white-space:pre;animation:rain linear infinite;}
+@keyframes rain{0%{transform:translateY(0)}100%{transform:translateY(120vh)}}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,255,157,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,157,.018) 1px,transparent 1px);background-size:70px 70px;}
+.bg-scan{position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,255,157,.005) 3px,rgba(0,255,157,.005) 4px);}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;opacity:.06;}
+.bg-orb.a{width:500px;height:500px;background:var(--green);top:-10%;right:-8%;}
+.bg-orb.b{width:400px;height:400px;background:var(--cyan);bottom:10%;left:-5%;}
+.bg-orb.c{width:300px;height:300px;background:var(--purple);top:50%;right:20%;}
+.bg-pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.pt{position:absolute;width:2px;height:2px;background:var(--green);border-radius:50%;opacity:.15;animation:ptUp linear infinite;}
+@keyframes ptUp{0%{transform:translateY(105vh) scale(0);opacity:0}10%{opacity:.25}90%{opacity:.25}100%{transform:translateY(-5vh) scale(1);opacity:0}}
+
+/* ===== LAYOUT ===== */
+.wrap{position:relative;z-index:2;}
+.ctn{max-width:840px;margin:0 auto;padding:0 24px;}
+
+/* ===== TOPBAR ===== */
+.tb{position:fixed;top:0;left:0;right:0;height:36px;background:rgba(6,10,16,.92);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;z-index:100;backdrop-filter:blur(14px);}
+.tb .dots{display:flex;gap:5px;margin-right:14px;}
+.tb .dots span{width:10px;height:10px;border-radius:50%;}
+.dr{background:#ff5f57;}.dy{background:#febc2e;}.dg{background:#28c840;}
+.tb .lbl{font-family:var(--mono);font-size:11px;color:var(--dim);}
+.tb .br{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--green);opacity:.6;}
+
+/* ===== NAV ===== */
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:rgba(6,10,16,.96);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;z-index:100;backdrop-filter:blur(14px);}
+.nav a{color:var(--dim);text-decoration:none;font-size:9px;font-weight:600;transition:color .3s;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;}
+.nav a:hover,.nav a.active{color:var(--green);}
+.nav a svg{width:18px;height:18px;flex-shrink:0;}
+.nav .nlbl{line-height:1;}
+
+@media(min-width:768px){
+  .nav{top:50%;bottom:auto;left:16px;right:auto;width:48px;height:auto;transform:translateY(-50%);flex-direction:column;gap:2px;padding:10px 0;border:1px solid var(--border);border-radius:14px;background:rgba(6,10,16,.92);}
+  .nav a{padding:10px 0;font-size:0;position:relative;}
+  .nav .nlbl{display:none;}
+  .nav a svg{width:20px;height:20px;}
+  .nav a::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);background:var(--bg-card);border:1px solid var(--border);color:var(--text2);font-size:11px;font-weight:600;font-family:var(--sans);padding:5px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .nav a:hover::after{opacity:1;}
+}
+
+/* ===== ANIMATIONS ===== */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+@keyframes glow{0%,100%{text-shadow:0 0 8px rgba(0,255,157,.25)}50%{text-shadow:0 0 18px rgba(0,255,157,.45)}}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 90px;}
+.hero-sup{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;}
+.hero-name{font-size:clamp(2.8rem,9vw,5.2rem);font-weight:800;color:var(--white);line-height:1.05;letter-spacing:-2px;margin-bottom:12px;}
+.hero-name .ac{color:var(--green);animation:glow 4s ease-in-out infinite;}
+.hero-tag{font-size:clamp(1rem,2.8vw,1.25rem);color:var(--text2);font-weight:400;margin-bottom:44px;max-width:560px;line-height:1.65;}
+.hero-tag strong{color:var(--cyan);font-weight:600;}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.st{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px 14px;text-align:center;transition:border-color .3s,transform .3s;}
+.st:hover{border-color:var(--green);transform:translateY(-3px);}
+.st-v{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;color:var(--green);line-height:1;}
+.st-l{font-size:11px;color:var(--text2);margin-top:6px;font-weight:500;}
+.st-icon{display:block;margin-bottom:6px;}
+.st-icon svg{width:24px;height:24px;}
+
+/* ===== SECTIONS ===== */
+.sec{padding:80px 0 40px;}
+.sec-t{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;color:var(--white);margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.sec-t svg{width:24px;height:24px;flex-shrink:0;}
+.sec-s{font-size:13px;color:var(--dim);margin-bottom:36px;}
+
+/* ===== WHY ME ===== */
+.wg{display:grid;gap:14px;}
+.wc{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:28px 24px;position:relative;overflow:hidden;transition:border-color .4s,transform .3s;}
+.wc:hover{border-color:var(--green);transform:translateY(-2px);}
+.wc::before{content:'';position:absolute;top:0;left:24px;right:24px;height:2px;border-radius:2px;}
+.wc:nth-child(1)::before{background:linear-gradient(90deg,var(--green),transparent);}
+.wc:nth-child(2)::before{background:linear-gradient(90deg,var(--cyan),transparent);}
+.wc:nth-child(3)::before{background:linear-gradient(90deg,var(--purple),transparent);}
+.wc-top{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.wc-n{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.wc:nth-child(1) .wc-n{background:var(--green-s);color:var(--green);}
+.wc:nth-child(2) .wc-n{background:var(--cyan-s);color:var(--cyan);}
+.wc:nth-child(3) .wc-n{background:var(--purple-s);color:var(--purple);}
+.wc-n svg{width:22px;height:22px;}
+.wc-h{font-size:1.05rem;font-weight:700;color:var(--white);}
+.wc-p{font-size:14px;color:var(--text);line-height:1.65;}
+
+/* ===== TIMELINE ===== */
+.tl{position:relative;padding-left:28px;}
+.tl::before{content:'';position:absolute;top:6px;left:8px;width:2px;height:calc(100% - 12px);background:linear-gradient(to bottom,var(--green),var(--cyan),var(--purple),var(--border));border-radius:2px;}
+.ti{position:relative;margin-bottom:44px;padding-left:24px;}
+.ti::before{content:'';position:absolute;left:-24px;top:7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--green);background:var(--bg);z-index:1;transition:background .3s,box-shadow .3s;}
+.ti:hover::before{background:var(--green);box-shadow:0 0 14px rgba(0,255,157,.45);}
+.ti-d{font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:2px;}
+.ti-c{font-size:1.15rem;font-weight:700;color:var(--white);}
+.ti-r{font-size:14px;color:var(--green);font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.ti-r svg{width:16px;height:16px;flex-shrink:0;}
+.ti-l{list-style:none;}
+.ti-l li{font-size:14px;color:var(--text);margin-bottom:8px;padding-left:18px;position:relative;line-height:1.6;}
+.ti-l li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.5;}
+
+/* ===== CLIENTS ===== */
+.clients-section{margin-top:32px;}
+.clients-cat{margin-bottom:20px;}
+.clients-cat-title{font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.clients-cat-title svg{width:16px;height:16px;opacity:.6;}
+.clients-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+.ctag{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-size:12px;font-weight:600;color:var(--text2);transition:all .3s;display:flex;align-items:center;gap:8px;cursor:default;}
+.ctag:hover{border-color:var(--cyan);color:var(--white);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,212,255,.08);}
+.ctag .cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* ===== RESULTS ===== */
+.res-big-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media(min-width:600px){.res-big-grid{grid-template-columns:repeat(4,1fr);}}
+.rb{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:24px 14px;text-align:center;transition:all .35s;position:relative;overflow:hidden;}
+.rb::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,var(--green-s),transparent 70%);opacity:0;transition:opacity .4s;}
+.rb:hover{border-color:var(--green);transform:scale(1.03);}
+.rb:hover::after{opacity:1;}
+.rb-icon{margin-bottom:8px;}
+.rb-icon svg{width:28px;height:28px;}
+.rb-v{font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;color:var(--green);line-height:1;position:relative;z-index:1;}
+.rb-l{font-size:12px;color:var(--text);margin-top:8px;font-weight:500;position:relative;z-index:1;}
+.rb-c{font-size:11px;color:var(--dim);margin-top:2px;position:relative;z-index:1;}
+
+.res-cats{display:grid;gap:16px;margin-top:24px;}
+.rcat{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .3s;}
+.rcat:hover{border-color:var(--green);}
+.rcat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.rcat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rcat-icon svg{width:24px;height:24px;}
+.rcat-title{font-size:1rem;font-weight:700;color:var(--white);}
+.rcat-desc{font-size:13px;color:var(--text2);margin-top:2px;}
+.rcat-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.rmini{background:var(--bg-el);border:1px solid var(--border);border-radius:8px;padding:12px 10px;text-align:center;transition:all .3s;}
+.rmini:hover{border-color:var(--green);transform:scale(1.03);}
+.rmini-v{font-size:1.2rem;font-weight:800;color:var(--green);line-height:1;}
+.rmini-l{font-size:10px;color:var(--text);margin-top:4px;}
+.rcat-p{font-size:13px;color:var(--text2);margin-top:12px;line-height:1.6;}
+
+/* ===== SKILLS ===== */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;}
+.sk{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 8px;text-align:center;transition:all .3s;cursor:default;}
+.sk:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,200,240,.06);}
+.sk svg{width:24px;height:24px;margin-bottom:5px;display:block;margin-left:auto;margin-right:auto;}
+.sk .nm{font-size:11px;font-weight:600;color:var(--white);}
+
+/* ===== EDUCATION ===== */
+.el{display:grid;gap:10px;}
+.ed{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;display:flex;gap:14px;align-items:center;transition:border-color .3s;}
+.ed:hover{border-color:var(--purple);}
+.ed-i{flex-shrink:0;}
+.ed-i svg{width:22px;height:22px;}
+.ed-t{font-size:14px;font-weight:600;color:var(--white);}
+.ed-p{font-size:12px;color:var(--cyan);}
+.ed-y{font-size:11px;color:var(--dim);}
+
+/* ===== CONTACT ===== */
+.cc{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;}
+.cr{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.cr:last-child{margin-bottom:0;}
+.ci{width:42px;height:42px;border-radius:11px;background:var(--green-s);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci svg{width:20px;height:20px;}
+.cl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:600;}
+.cv a{color:var(--white);text-decoration:none;font-size:15px;font-weight:500;transition:color .3s;word-break:break-all;}
+.cv a:hover{color:var(--green);}
+
+.footer{padding:48px 0 110px;text-align:center;font-size:12px;color:var(--dim);}
+
+@media(max-width:480px){
+  .stats{grid-template-columns:1fr;gap:8px;}
+  .res-big-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-scan"></div>
+<div class="bg-orb a"></div>
+<div class="bg-orb b"></div>
+<div class="bg-orb c"></div>
+<div class="bg-pts" id="pts"></div>
+<div class="bg-rain" id="rain"></div>
+
+<div class="wrap">
+
+<div class="tb">
+  <div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>
+  <span class="lbl">yesid_canon_cv</span>
+  <span class="br">&#9737; online</span>
+</div>
+
+<nav class="nav">
+  <a href="#hero" class="active" data-tip="Inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span class="nlbl">Inicio</span>
+  </a>
+  <a href="#why" data-tip="Diferencial">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span class="nlbl">Por qué</span>
+  </a>
+  <a href="#xp" data-tip="Experiencia">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+    <span class="nlbl">XP</span>
+  </a>
+  <a href="#results" data-tip="Resultados">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <span class="nlbl">Datos</span>
+  </a>
+  <a href="#skills" data-tip="Skills">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span class="nlbl">Skills</span>
+  </a>
+  <a href="#contact" data-tip="Contacto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+    <span class="nlbl">Contacto</span>
+  </a>
+</nav>
+
+<main class="ctn">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-sup rv">Media Buyer · Digital Strategist · Fullstack Marketer</div>
+    <h1 class="hero-name rv">Yesid<br><span class="ac">Cañon</span> Lozano</h1>
+    <p class="hero-tag rv">Diseño y escalo <strong>estrategias digitales</strong> que convierten presupuestos publicitarios en crecimiento medible para e-Commerce y empresas B2B en Latinoamérica y Estados Unidos.</p>
+    <div class="stats rv">
+      <div class="st">
+        <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="st-v"><span class="counter" data-target="5">0</span>+</div><div class="st-l">Años de experiencia</div>
+      </div>
+      <div class="st">
+        <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div class="st-v">+<span class="counter" data-target="70">0</span></div><div class="st-l">Certificaciones</div>
+      </div>
+      <div class="st">
+        <div class="st-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div class="st-v">$<span class="counter" data-target="50">0</span>K+</div><div class="st-l">USD/mes gestionados</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE YO -->
+  <section class="sec" id="why">
+    <div class="rv">
+      <div class="sec-t"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Por qué yo</div>
+      <div class="sec-s">3 razones para elegirme entre 200 candidatos</div>
+    </div>
+    <div class="wg">
+      <div class="wc rv">
+        <div class="wc-top">
+          <div class="wc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="wc-h">Trabajo enfocado a resultados</div>
+        </div>
+        <p class="wc-p">Mido, alcanzo y supero metas a través de métricas claras. No hago horas improductivas — cada acción se conecta con un KPI. Aprendo e implemento nuevas herramientas y metodologías constantemente.</p>
+      </div>
+      <div class="wc rv">
+        <div class="wc-top">
+          <div class="wc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+          <div class="wc-h">Experiencia 360° en E-Commerce</div>
+        </div>
+        <p class="wc-p">Cinco años gestionando presupuestos de $100 a $50,000 USD mensuales en Colombia, México y USA. Conozco qué funciona, a quién contratar y cómo escalar con metodologías probadas en mercados reales.</p>
+      </div>
+      <div class="wc rv">
+        <div class="wc-top">
+          <div class="wc-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="wc-h">Mentalidad verdaderamente disruptiva</div>
+        </div>
+        <p class="wc-p">Creo y hago crecer equipos preparados para la era digital: economías a escala, digitalización y agilidad. Mi trabajo es generar cambios, mejorar procesos y ejecutar de forma diferente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section class="sec" id="xp">
+    <div class="rv">
+      <div class="sec-t"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg> Experiencia profesional</div>
+      <div class="sec-s">Trayectoria en marketing digital y e-Commerce</div>
+    </div>
+    <div class="tl">
+      <div class="ti rv">
+        <div class="ti-d">2025 → Actualidad</div>
+        <div class="ti-c">Leche Pal Pelo</div>
+        <div class="ti-r"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg> Coordinador de Ventas Digitales</div>
+        <ul class="ti-l">
+          <li>Transformé la logística de entrega del e-commerce, pasando de 2–8 días hábiles a envíos Siguiente Día y Mismo Día</li>
+          <li>Escalé la inversión publicitaria de forma rentable hasta +100M COP, logrando los mejores rendimientos históricos de la marca al alinear anuncios, landing pages y oferta comercial</li>
+        </ul>
+      </div>
+      <div class="ti rv">
+        <div class="ti-d">Dic 2023 → Dic 2024</div>
+        <div class="ti-c">Ann Chery</div>
+        <div class="ti-r"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Trafficker — Analista de Marketing Digital</div>
+        <ul class="ti-l">
+          <li>Gestioné estrategias de Paid Media para marcas de e-Commerce en México y USA con presupuestos de $10,000 USD/mes en Meta Ads, Google Ads y Pinterest Ads</li>
+          <li>Implementé la metodología PECA (campañas de pauta + contenido UGC + SEO + influencers), logrando un incremento del 60% en ventas anuales y 20% más de tráfico web</li>
+        </ul>
+      </div>
+      <div class="ti rv">
+        <div class="ti-d">2022 → Actualidad</div>
+        <div class="ti-c">Agencias (ZDS, ID, Bizmerk)</div>
+        <div class="ti-r"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg> Estratega Integral — Project Manager</div>
+        <ul class="ti-l">
+          <li>Diseño y ejecución de campañas de generación de leads B2B, reduciendo el CPA en un 50% mediante optimización de anuncios, audiencias y mensajes</li>
+          <li>Dirección de procesos de optimización UX y UI en landing pages y sitios web, liderando equipos de diseño para maximizar tasas de conversión</li>
+          <li>Coordinación de equipos multidisciplinarios de más de 20 personas con herramientas de gestión para ejecutar planes de acción integrales y alcanzar los objetivos de venta</li>
+          <li>Desarrollo de estrategias de content marketing con storytelling para marcas B2B y B2C, conectando la narrativa de marca con el embudo de conversión</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div class="clients-section rv">
+      <div class="sec-t" style="font-size:1.1rem;margin-bottom:16px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" style="width:20px;height:20px"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Clientes y proyectos
+      </div>
+      <div class="clients-cat">
+        <div class="clients-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Automotriz</div>
+        <div class="clients-wrap">
+          <span class="ctag"><span class="cdot" style="background:var(--orange)"></span>Suzuki</span>
+          <span class="ctag"><span class="cdot" style="background:var(--orange)"></span>Hero</span>
+          <span class="ctag"><span class="cdot" style="background:var(--orange)"></span>Bajaj</span>
+          <span class="ctag"><span class="cdot" style="background:var(--orange)"></span>AKT</span>
+        </div>
+      </div>
+      <div class="clients-cat">
+        <div class="clients-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> E-Commerce & Retail</div>
+        <div class="clients-wrap">
+          <span class="ctag"><span class="cdot" style="background:var(--cyan)"></span>Ann Chery</span>
+          <span class="ctag"><span class="cdot" style="background:var(--cyan)"></span>Leche Pal Pelo</span>
+          <span class="ctag"><span class="cdot" style="background:var(--cyan)"></span>Magic Print</span>
+          <span class="ctag"><span class="cdot" style="background:var(--cyan)"></span>Navilandia</span>
+          <span class="ctag"><span class="cdot" style="background:var(--cyan)"></span>Chopinar</span>
+        </div>
+      </div>
+      <div class="clients-cat">
+        <div class="clients-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Tecnología & SaaS</div>
+        <div class="clients-wrap">
+          <span class="ctag"><span class="cdot" style="background:var(--purple)"></span>Pulpo WMS</span>
+          <span class="ctag"><span class="cdot" style="background:var(--purple)"></span>SGV Software</span>
+          <span class="ctag"><span class="cdot" style="background:var(--purple)"></span>Ipstori</span>
+        </div>
+      </div>
+      <div class="clients-cat">
+        <div class="clients-cat-title"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Entretenimiento & Servicios</div>
+        <div class="clients-wrap">
+          <span class="ctag"><span class="cdot" style="background:var(--pink)"></span>Morplay Studios</span>
+          <span class="ctag"><span class="cdot" style="background:var(--pink)"></span>Serdi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="sec" id="results">
+    <div class="rv">
+      <div class="sec-t"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Resultados</div>
+      <div class="sec-s">Impacto medible en cada frente de trabajo</div>
+    </div>
+    <div class="res-big-grid rv">
+      <div class="rb"><div class="rb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="rb-v">+60%</div><div class="rb-l">Ventas anuales</div><div class="rb-c">E-Commerce MX</div></div>
+      <div class="rb"><div class="rb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="rb-v">-50%</div><div class="rb-l">CPA en B2B</div><div class="rb-c">Lead generation</div></div>
+      <div class="rb"><div class="rb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="rb-v">6x</div><div class="rb-l">Conversión</div><div class="rb-c">0.5% → 3%</div></div>
+      <div class="rb"><div class="rb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><div class="rb-v">+20%</div><div class="rb-l">Tráfico web</div><div class="rb-c">SEO + Paid</div></div>
+    </div>
+    <div class="res-cats">
+      <div class="rcat rv">
+        <div class="rcat-head"><div class="rcat-icon" style="background:var(--green-s);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div><div><div class="rcat-title">E-Commerce</div><div class="rcat-desc">Crecimiento de ventas online en tiendas de México y Colombia</div></div></div>
+        <div class="rcat-metrics"><div class="rmini"><div class="rmini-v">+60%</div><div class="rmini-l">Ventas anuales</div></div><div class="rmini"><div class="rmini-v">+100M</div><div class="rmini-l">COP invertidos</div></div><div class="rmini"><div class="rmini-v">SDD</div><div class="rmini-l">Entrega mismo día</div></div></div>
+        <p class="rcat-p">Incremento de ventas en tiendas online de México mediante estrategia combinada de contenido orgánico y pauta en Google y Meta Ads. Optimización de la cadena logística para reducir tiempos de entrega y mejorar la experiencia de compra.</p>
+      </div>
+      <div class="rcat rv">
+        <div class="rcat-head"><div class="rcat-icon" style="background:var(--cyan-s);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><div class="rcat-title">Engagement orgánico</div><div class="rcat-desc">Crecimiento de comunidades sin inversión publicitaria</div></div></div>
+        <div class="rcat-metrics"><div class="rmini"><div class="rmini-v">+20%</div><div class="rmini-l">Tráfico web</div></div><div class="rmini"><div class="rmini-v">↑↑</div><div class="rmini-l">Alcance orgánico</div></div><div class="rmini"><div class="rmini-v">UGC</div><div class="rmini-l">Contenido de valor</div></div></div>
+        <p class="rcat-p">Incremento sostenido de engagement, alcance y seguidores mediante estrategias de contenido orgánico de valor, storytelling de marca y colaboraciones con creadores de contenido UGC.</p>
+      </div>
+      <div class="rcat rv">
+        <div class="rcat-head"><div class="rcat-icon" style="background:var(--purple-s);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="rcat-title">Generación de leads</div><div class="rcat-desc">Leads calificados para equipos de ventas B2B</div></div></div>
+        <div class="rcat-metrics"><div class="rmini"><div class="rmini-v">-50%</div><div class="rmini-l">Costo por lead</div></div><div class="rmini"><div class="rmini-v">6x</div><div class="rmini-l">Tasa conversión</div></div><div class="rmini"><div class="rmini-v">B2B</div><div class="rmini-l">SaaS & servicios</div></div></div>
+        <p class="rcat-p">Adquisición de leads calificados para reuniones comerciales a través de formularios y landing pages optimizadas, con foco en empresas de tecnología como Pulpo WMS y SGV Software.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec" id="skills">
+    <div class="rv">
+      <div class="sec-t"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Herramientas y habilidades</div>
+      <div class="sec-s">Lo que domino en el día a día</div>
+    </div>
+    <div class="sg">
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span class="nm">Meta Ads</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="nm">Google Ads</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span class="nm">Pinterest Ads</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg><span class="nm">TikTok Ads</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><span class="nm">WordPress</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg><span class="nm">VTEX</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="nm">Shopify</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="nm">Email Mktg</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="nm">Notion</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg><span class="nm">Canva</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nm">Analytics</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nm">A/B Testing</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="nm">E-Commerce</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span class="nm">Lead Gen</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span class="nm">UGC</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span class="nm">Jira</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span class="nm">Storytelling</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span class="nm">SEO</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nm">Influencers</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span class="nm">SCRUM</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg><span class="nm">Data4Sales</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span class="nm">N8N</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg><span class="nm">Zapier</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span class="nm">Copywriting</span></div>
+      <div class="sk rv"><svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nm">CRO</span></div>
+    </div>
+  </section>
+
+  <!-- EDUCACION -->
+  <section class="sec">
+    <div class="rv">
+      <div class="sec-t"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/></svg> Educación</div>
+      <div class="sec-s">Formación académica y certificaciones</div>
+    </div>
+    <div class="el">
+      <div class="ed rv"><span class="ed-i"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/></svg></span><div><div class="ed-t">Comunicación Social — Periodismo</div><div class="ed-p">Universidad del Valle</div><div class="ed-y">2022</div></div></div>
+      <div class="ed rv"><span class="ed-i"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><div><div class="ed-t">Especialización en Marketing Digital</div><div class="ed-p">Platzi</div><div class="ed-y">2021</div></div></div>
+      <div class="ed rv"><span class="ed-i"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><div><div class="ed-t">Escuela de Periodismo Digital</div><div class="ed-p">Platz</div><div class="ed-y">2021</div></div></div>
+      <div class="ed rv"><span class="ed-i"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><div><div class="ed-t">Inbound & Outbound Marketing</div><div class="ed-p">Platzi</div><div class="ed-y">2021</div></div></div>
+      <div class="ed rv"><span class="ed-i"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></span><div><div class="ed-t">Facebook & Instagram Ads</div><div class="ed-p">Felipe Vergara LLC — Credly</div><div class="ed-y">2024</div></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="sec" id="contact">
+    <div class="rv">
+      <div class="sec-t"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg> Contacto</div>
+      <div class="sec-s">Hablemos de resultados</div>
+    </div>
+    <div class="cc rv">
+      <div class="cr"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cl">Teléfono</div><div class="cv"><a href="tel:+573147896054">+57 314 789 6054</a></div></div></div>
+      <div class="cr"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cl">Email</div><div class="cv"><a href="mailto:yesid.canon.l@gmail.com">yesid.canon.l@gmail.com</a></div></div></div>
+      <div class="cr"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><div><div class="cl">LinkedIn</div><div class="cv"><a href="https://www.linkedin.com/in/yesidcanonlozano/" target="_blank">linkedin.com/in/yesidcanonlozano</a></div></div></div>
+      <div class="cr"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><div><div class="cl">Portafolio</div><div class="cv"><a href="https://yesidcanonlozano.my.canva.site/websites" target="_blank">yesidcanonlozano.my.canva.site</a></div></div></div>
+    </div>
+  </section>
+
+  <footer class="footer"><p>Yesid Cañon Lozano © 2026</p></footer>
+</main>
+</div>
+
+<script>
+(function(){var c=document.getElementById('rain');var s=['const roi = revenue / adSpend;','if (cpa < target) scaleUp();','async function optimize() {','  return await analyze(metrics);','}','leads.filter(l => l.quality > 0.8);','budget.allocate({ meta: 0.6 });','while (growing) { iterate(); }','class Campaign extends Strategy {','  this.roas = calculate(budget);','SELECT * FROM conversions','pipeline.push(newLead);','await deploy(creative, audience);','metrics.forEach(m => track(m));'];for(var i=0;i<7;i++){var col=document.createElement('div');col.className='bg-col';col.style.left=(i*14+Math.random()*4)+'%';col.style.animationDuration=(22+Math.random()*28)+'s';col.style.animationDelay=(Math.random()*14)+'s';var t='';for(var j=0;j<35;j++) t+=s[Math.floor(Math.random()*s.length)]+'\n';col.textContent=t;c.appendChild(col);}})();
+
+(function(){var c=document.getElementById('pts');for(var i=0;i<22;i++){var p=document.createElement('div');p.className='pt';p.style.left=Math.random()*100+'%';p.style.animationDuration=(14+Math.random()*18)+'s';p.style.animationDelay=(Math.random()*12)+'s';p.style.width=p.style.height=(Math.random()*3+1)+'px';c.appendChild(p);}})();
+
+var ro=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){var p=en.target.parentElement;var siblings=p.querySelectorAll('.rv');var idx=Array.prototype.indexOf.call(siblings,en.target);en.target.style.transitionDelay=(idx*0.06)+'s';en.target.classList.add('vis');ro.unobserve(en.target);}});},{threshold:0.08});
+document.querySelectorAll('.rv').forEach(function(el){ro.observe(el);});
+
+var co=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){var el=en.target;var tgt=parseInt(el.getAttribute('data-target'));var cur=0;var step=Math.max(1,Math.floor(tgt/30));var t=setInterval(function(){cur+=step;if(cur>=tgt){cur=tgt;clearInterval(t);}el.textContent=cur;},35);co.unobserve(el);}});},{threshold:0.5});
+document.querySelectorAll('.counter').forEach(function(el){co.observe(el);});
+
+var secs=document.querySelectorAll('section[id]');
+var navs=document.querySelectorAll('.nav a');
+window.addEventListener('scroll',function(){
+  var cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-200) cur=s.id;});
+  navs.forEach(function(a){
+    if(a.getAttribute('href')==='#'+cur) a.classList.add('active');
+    else a.classList.remove('active');
+  });
+});
+</script>
+</body>
+</html>
